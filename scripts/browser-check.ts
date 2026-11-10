@@ -53,6 +53,29 @@ async function checkLayout(page: Page, label: string) {
   await expect(page.locator('footer')).not.toContainText(/pre-launch/i);
 }
 
+async function checkMobileImageDelivery(browser: Awaited<ReturnType<typeof chromium.launch>>) {
+  const context=await browser.newContext({viewport:{width:390,height:844},deviceScaleFactor:2,reducedMotion:'reduce'});
+  await prepareBrowserPrivacy(context);
+  try {
+    const page=await context.newPage();
+    await page.goto(origin,{waitUntil:'networkidle'});
+    for(const image of await page.locator('.fleet-grid img').all()) {
+      await image.scrollIntoViewIfNeeded();
+      await expect.poll(()=>image.evaluate(element=>element instanceof HTMLImageElement && element.complete && element.naturalWidth>0)).toBe(true);
+      const delivery=await image.evaluate(element=>{
+        const image=element as HTMLImageElement;
+        return {url:image.currentSrc,width:image.getBoundingClientRect().width,pixelRatio:devicePixelRatio};
+      });
+      const selected=Number(delivery.url.match(/-(\d+)w\.webp/)?.[1] || new URL(delivery.url).searchParams.get('w'));
+      assert.ok(selected && selected>=delivery.width*delivery.pixelRatio,'gallery variant is sharp enough for a phone at 2× density');
+      assert.ok(selected<=480,`mobile thumbnail should use its compact variant: ${delivery.url}`);
+    }
+    await expect(page.locator('.hero-rating')).toHaveAccessibleName(/^4\.9\/5/);
+    await expect(page.locator('.footer-whatsapp')).toHaveAccessibleName(/^Chat on WhatsApp\. Message us directly\./);
+    console.log('PASS mobile gallery delivery: all six thumbnails use suitable variants at 2× density; visible contact labels match accessible names.');
+  } finally { await context.close(); }
+}
+
 async function checkLightServiceCards(page: Page) {
   const surfaces=await page.locator('.service-list-item > a, .expanded-service-grid .service-card').evaluateAll(elements=>elements.map(element=>{
     const style=getComputedStyle(element);
@@ -380,6 +403,7 @@ async function main() {
     }
     await checkThemeModes(browser);
     await checkMobileMotion(browser);
+    await checkMobileImageDelivery(browser);
     console.log(`PASS browser QA; desktop/mobile screenshots saved to ${screenshotDirectory}. No call links were activated.`);
   } finally {
     await browser.close();

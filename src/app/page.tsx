@@ -13,7 +13,7 @@ import { customerReviews, hasPublishableReviews } from '@/lib/reviews';
 import { services } from "@/lib/content";
 import { homepageServiceIds } from "@/lib/service-catalog";
 import { getAvailability } from "@/lib/availability";
-import { pageMetadata } from "@/lib/seo";
+import { pageMetadata, JsonLd, canonicalSiteUrl } from "@/lib/seo";
 import {
   isLive,
   siteConfig,
@@ -22,7 +22,7 @@ import {
 
 export const metadata = pageMetadata(
   "Winnipeg towing & roadside assistance",
-  `Towing and roadside assistance across Winnipeg. Car, motorcycle and heavy duty towing, jump starts, tires, lockouts and fuel. Call${getAvailability(siteConfig.availability).dispatch24h ? " 24/7" : ""} ${siteConfig.displayPhone}.`,
+  `${getAvailability(siteConfig.availability).dispatch24h ? "24/7 towing" : "Towing"} and roadside assistance in Winnipeg. Arrange a tow truck, battery boost, tire change, lockout help or fuel delivery. Call ${siteConfig.displayPhone}.`,
   "/",
 );
 const images: FleetImage[] = [
@@ -88,13 +88,14 @@ export default function Home() {
   );
   return (
     <div className="home-page">
+      {isLive && <JsonLd data={{ '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${canonicalSiteUrl('/')}#website`, url: canonicalSiteUrl('/'), name: siteConfig.brandName, alternateName: siteConfig.legalName, publisher: { '@id': `${canonicalSiteUrl('/')}#organization` }, inLanguage: 'en-CA' }} />}
       <section className="hero">
         <div className="hero-brand-watermark" aria-hidden="true"><BrandMark hero/></div>
         <div className="container hero-grid">
           <div className="hero-copy">
             <div className="hero-status-row">
               <AvailabilityBadge config={siteConfig.availability} />
-              {hasPublishableReviews(customerReviews) && <a className="hero-rating" href="#reviews" aria-label={`${customerReviews.rating} out of 5. Rating supplied by EasyTowing. Read customer feedback.`}>
+              {hasPublishableReviews(customerReviews) && <a className="hero-rating" href="#reviews" aria-label={`${customerReviews.rating?.toFixed(1)}/5. Rating supplied by EasyTowing. Read customer feedback.`}>
                 <Star size={16} aria-hidden="true"/><strong>{customerReviews.rating?.toFixed(1)}/5</strong>
               </a>}
             </div>

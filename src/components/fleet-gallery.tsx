@@ -36,7 +36,7 @@ export function FleetGallery({ images }: { images: readonly FleetImage[] }) {
   return <>
     <div className="fleet-grid">
       {images.map((image, index) => <button className="fleet-tile" key={image.id} type="button" aria-label={`View ${image.label.toLowerCase()} in gallery`} aria-haspopup="dialog" onClick={event => open(index, event.currentTarget)}>
-        <Image src={publicAssetPath(image.src)} alt={image.alt} width={image.width} height={image.height} sizes="(max-width: 640px) 100vw, (max-width: 900px) 50vw, 33vw" />
+        <Image src={publicAssetPath(image.src)} alt={image.alt} width={image.width} height={image.height} sizes="(max-width: 640px) calc(50vw - 22px), (max-width: 960px) calc(50vw - 27px), (max-width: 1150px) calc(50vw - 37px), (max-width: 1320px) calc((100vw - 124px) / 3), 399px" />
         <span className="fleet-label"><span>{image.label}</span><Expand size={17} aria-hidden="true" /></span>
       </button>)}
     </div>

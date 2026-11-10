@@ -42,6 +42,8 @@ The GitHub workflow uses `PRODUCTION_SITE=true` and optionally `CANONICAL_DOMAIN
 
 ## Ongoing verification
 
+- [ ] November 10: confirm Search Console ownership, submit the 18-URL sitemap and inspect priority pages. No public verification token was found; account/file-verification status is unknown. Follow the [SEO action plan](docs/SEO_ACTION_PLAN_2026-11-10.md); analytics is not required.
+
 - [ ] Submit the sitemap and inspect actual indexing in the owner's Google Search Console account. Do not claim that enabling indexing guarantees inclusion or rankings.
 - [ ] Test carrier dialer/call-centre handling, real phones, screen readers and zoom.
 - [ ] Measure field Core Web Vitals and continue tracking qualified calls and completed jobs, rather than counting taps as bookings.

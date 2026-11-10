@@ -99,7 +99,7 @@ export async function checkContactForm(browser: Browser) {
         if (failure === 'network' || failure === 'invalid-json') await expect(form.getByRole('alert')).toContainText('couldn’t confirm delivery');
         assert.ok(!submissions.at(-1)!.includes('name="email"'), 'blank optional email is omitted');
       }
-      const whatsapp = page.getByRole('link', { name: 'Chat with easytowing on WhatsApp (opens in a new tab)' });
+      const whatsapp = page.getByRole('link', { name: 'Chat on WhatsApp. Message us directly. Opens in a new tab.' });
       await expect(whatsapp).toBeVisible();
       await expect(whatsapp).toHaveAttribute('target', '_blank');
       await expect(whatsapp).toHaveAttribute('rel', 'noopener noreferrer');

@@ -117,6 +117,7 @@ export default function RootLayout({
               name: brand,
               legalName: siteConfig.legalName,
               url: canonicalSiteUrl("/"),
+              logo: canonicalSiteUrl('/images/easytowing-emblem-320w.webp'),
               telephone: siteConfig.supportPhone,
               ...(siteConfig.supportEmail
                 ? { email: siteConfig.supportEmail }

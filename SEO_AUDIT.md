@@ -1,5 +1,17 @@
 # Technical SEO review — October 22, 2026
 
+## Live SEO audit and focused improvements — November 10, 2026
+
+Direct HTTP checks passed for all 20 public routes and 18 approved sitemap URLs, correct HTTPS/www/legacy-domain redirects, one H1 per page, unique titles/descriptions, canonical URLs, current contact details, structured data and genuine 404 responses. Robots allows public crawling. No site-wide indexing blocker was found. Public exact-domain/site queries did not return the current site pages; that is a visibility observation, not proof of Google's full indexed coverage. The owner is unsure about Search Console setup. No verification meta tag or apex TXT record was found (DNS returned ENODATA); account access/file verification remain unknown. Browser account integration was unavailable.
+
+Fixed the root homepage title missing the brand, added accurate WebSite site-name / Organization logo data, improved all ten service titles/descriptions for actual Winnipeg vehicle-service intent, clarified the services-hub H1 and fixed word separation around line breaks. Metadata is still server-rendered; preview indexing gates and approved sitemap routes remain intact. No Google tracking, location doorway pages, fake address or review-rating schema was added.
+
+The gallery's former mobile `100vw` sizes value overstated the width of two-column thumbnails. Sizes now match the actual grid breakpoints and reuse the existing WebP variants. At 412px / 1.75× density, six thumbnail source files decreased from 321,124 to 148,274 bytes (**53.8% less image data**). A separate 390px / 2× browser regression verifies suitably sharp compact variants. Visible-label/accessibility-name mismatches on the rating and WhatsApp links were also corrected.
+
+Public Lighthouse 12.8.2 isolated homepage baseline: performance **98**, accessibility/best-practices/SEO **100**, LCP **2.3 s**, TBT **10 ms**, CLS **0**. Battery-boost initial sample: performance/accessibility/best-practices/SEO **100**, LCP **1.9 s**, TBT **10 ms**, CLS **0**. These laboratory observations do not establish real-user p75 Core Web Vitals, indexed coverage or rankings. GitHub Pages' 10-minute asset cache policy and framework JS/CSS overhead are lower-priority hosting/framework considerations.
+
+The highest-priority remaining step is Search Console ownership/index inspection and sitemap submission, followed by genuine local references/customer evidence and query-led improvements. A verification token can be configured without analytics scripts. Detailed evidence, limitations, official references and an ordered owner action plan are in [the November 10 SEO plan](docs/SEO_ACTION_PLAN_2026-11-10.md).
+
 ## Google tracking deferred — November 3, 2026
 
 At the owner's request, Google Analytics/Ads measurement and the consent prompt are disabled. The GA4 deployment variable is removed and the build configuration blocks Google destinations even if a stale environment ID remains. Privacy metadata and visible copy reflect the disabled state. Existing service/homepage content, light cards, canonical URLs, robots rules, structured data and approved sitemap routes are retained. Analytics availability is separate from indexability; no search-ranking or field performance claim is made.

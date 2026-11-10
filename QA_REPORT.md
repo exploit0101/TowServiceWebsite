@@ -1,5 +1,17 @@
 # Verification report
 
+## SEO audit, search previews and image delivery — November 10, 2026
+
+Audited the live domain, 20 public pages, 18 sitemap URLs, robots, canonical/schema/contact consistency, redirect variants and 404 behaviour. Search Console access/indexed coverage cannot be confirmed; the owner is unsure, public verification evidence was not found and browser account integration was unavailable. Google tracking remains disabled.
+
+Changed `src/lib/seo-policy.ts` (explicit branded root title), new `src/lib/service-seo.ts` (ten service-specific local search previews), service/home/hub page metadata and headings, homepage WebSite data and root Organization logo, gallery responsive sizes, rating/WhatsApp accessible names. Updated `tests/seo.test.ts`, smoke/export/contact/browser checks; the image-delivery regression covers high-DPI phones. No image files, contact destinations, service approvals or route slugs changed.
+
+Passed `npm.cmd run lint`, `npm.cmd run typecheck`, `npm.cmd test` (**64 tests**), production `npm.cmd run build:pages` and `npm.cmd run test:pages` (**20 pages, 92 local links/assets, 18 sitemap URLs**). `test:browser` passed at 320/375/390/768/1024/1440px, both themes, compact first-screen layout, gallery keyboard flow, contact labels and the added 2×-density image check. `test:contact` passed at 320/390/768/1440px including mocked success/failure/challenge handling and native no-JavaScript POST. No call, WhatsApp message or real enquiry was sent.
+
+At 412px / 1.75× density, gallery image variants changed from 768w to 480w and source bytes fell from **321,124 to 148,274 (53.8%)**. Existing reviewed vehicle assets and their hashes are preserved. Visually inspected the gallery screenshot; the light-card design and mobile layout remain intact.
+
+Lighthouse 12.8.2 public baseline: homepage **98/100/100/100** (performance/accessibility/best practices/SEO), LCP 2.3s, TBT 10ms, CLS 0; battery-boost sample **100/100/100/100**, LCP 1.9s, TBT 10ms, CLS 0. These are lab runs. Raw crawl, Lighthouse and selected-image data are in ignored `.qa/seo-*-2026-11-10.*` / `.qa/lighthouse-seo-*.json`. The owner-facing findings and next actions are in `docs/SEO_ACTION_PLAN_2026-11-10.md`. No first-page position, Google account receipt, external rich-results validation or field performance is claimed.
+
 ## Google tracking deferred — November 3, 2026
 
 The owner asked to skip Google tracking so customers do not encounter an acceptance prompt. Set `approvals.analytics=false`, removed the public GA4 repository variable and gated the consent component out of the layout when measurement is disabled. Privacy now explicitly states that Google analytics/advertising tags and the analytics consent prompt are absent. Optional integration code remains dormant for a future explicit request; Google account/property data was not deleted.

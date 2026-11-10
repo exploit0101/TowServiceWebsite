@@ -7,9 +7,30 @@ import { canonicalUrl, createPageMetadata, createRobots, createSitemap, type Seo
 import { pageMetadata } from '../src/lib/seo';
 import robots from '../src/app/robots';
 import sitemap from '../src/app/sitemap';
+import { serviceSeo } from '../src/lib/service-seo';
+import { serviceIds } from '../src/lib/service-catalog';
 
 const liveContext: SeoContext = { live: true, brand: 'Fixture', origin: 'https://fixture.test', approvedRoutes: ['/', '/services/battery-boost'] };
 const previewContext: SeoContext = { ...liveContext, live: false, origin: '' };
+
+test('homepage title includes the brand without relying on its own layout template', () => {
+  const metadata=createPageMetadata('Winnipeg towing & roadside assistance','Fixture description','/',liveContext);
+  assert.deepEqual(metadata.title,{absolute:'Winnipeg towing & roadside assistance | Fixture'});
+  assert.equal(createPageMetadata('Car towing','Fixture description','/services/local-towing',liveContext).title,'Car towing');
+});
+
+test('each approved service has a distinct local search preview matching its service intent', () => {
+  assert.deepEqual(Object.keys(serviceSeo).sort(),[...serviceIds].sort());
+  assert.equal(new Set(Object.values(serviceSeo).map(item=>item.title)).size,serviceIds.length);
+  assert.equal(new Set(Object.values(serviceSeo).map(item=>item.description)).size,serviceIds.length);
+  for(const item of Object.values(serviceSeo)) {
+    assert.ok(item.title.includes('Winnipeg') && item.description.includes('Winnipeg'));
+    assert.doesNotMatch(item.description,/guaranteed|lowest price|tire repair|\bnear me\b/i);
+  }
+  assert.match(serviceSeo['battery-boost'].title,/Battery boost & jump start/);
+  assert.match(serviceSeo.lockout.title,/Car lockout/);
+  assert.match(serviceSeo['flat-tire-help'].description,/existing, usable spare/);
+});
 
 test('environment canonical override is shared, normalized, and never changes business approvals', () => {
   const resolved = resolveSiteConfig(launch, ' https://fixture.test/ ');

@@ -18,7 +18,7 @@ export function ServiceLanding({ service, related }: { service: Service; related
           <div className="service-landing-copy">
             <AvailabilityBadge config={siteConfig.availability} />
             <div className="service-landing-eyebrow">{service.problem}</div>
-            <h1 id="service-title">{service.name}<br /><em>in Winnipeg.</em></h1>
+            <h1 id="service-title">{service.name}{' '}<br /><em>in Winnipeg.</em></h1>
             <p className="service-landing-lead">{presentation.lead}</p>
             <div className="service-landing-actions">
               <PrimaryAction />

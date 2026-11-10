@@ -51,16 +51,26 @@ for (const route of routes) {
   assert.match(html,/easytowing/,`${route}: owner brand`);
   if (production) {
     assert.ok(html.includes(`rel="canonical" href="${canonical(route)}"`), `${route}: canonical matches deployed route`);
-    const structured = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(match => JSON.parse(match[1]) as { '@type'?: string; telephone?: string; email?: string });
+    const structured = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(match => JSON.parse(match[1]) as { '@type'?: string; telephone?: string; email?: string; logo?: string; name?: string; url?: string; publisher?: {'@id':string} });
     const organization = structured.find(item => item['@type'] === 'Organization');
     assert.ok(organization, `${route}: verified organization schema`);
     assert.equal(organization.telephone, configured.supportPhone, `${route}: organization uses the current contact number`);
     assert.equal(organization.email, configured.supportEmail, `${route}: organization uses the current email`);
+    assert.equal(organization.logo,new URL(`${basePath}/images/easytowing-emblem-320w.webp`,configured.canonicalDomain).href,`${route}: organization references the actual logo`);
+    assert.ok(existsSync(localFile(organization.logo!)),`${route}: organization logo exists`);
+    if(route==='/') {
+      const website=structured.find(item=>item['@type']==='WebSite');
+      assert.ok(website,'homepage: site-name schema is present');
+      assert.equal(website.name,configured.brandName);
+      assert.equal(website.url,canonical('/'));
+      assert.equal(website.publisher?.['@id'],`${canonical('/')}#organization`);
+    }
   } else assert.ok(!html.includes('rel="canonical"') && !html.includes('application/ld+json'), `${route}: no unverified launch metadata`);
   assert.doesNotMatch(html,/aggregateRating|ratingValue|reviewCount/,`${route}: no invented rating data`);
   const title = html.match(/<title>(.*?)<\/title>/)?.[1];
   const description = html.match(/name="description" content="([^"]+)"/)?.[1];
   assert.ok(title && !titles.has(title), `${route}: unique title`); titles.add(title);
+  if(route==='/') assert.ok(title.includes(configured.brandName),'homepage title identifies the business');
   assert.ok(description && !descriptions.has(description), `${route}: unique description`); descriptions.add(description);
   const telephoneTargets = [...html.matchAll(/href="(tel:[^"]+)"/g)].map(match => match[1]);
   assert.ok(telephoneTargets.length >= 2 && telephoneTargets.every(target => target === expectedTelephone), `${route}: configured dialer links`);

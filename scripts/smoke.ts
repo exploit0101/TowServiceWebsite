@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { services } from '../src/lib/content';
+import { serviceSeo } from '../src/lib/service-seo';
 import { callsEnabled, isDemoPhone, phoneContact, siteConfig } from '../src/lib/site-config';
 const escapeHtml = (text:string) => text.replace(/[&<>"']/g, character => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#x27;'}[character]!));
 async function main() {
@@ -51,8 +52,8 @@ for (const route of routes) {
   }
   if (serviceRoutes.includes(route)) {
     const service = services.find(item => `/services/${item.id}` === route)!;
-    assert.equal(description, escapeHtml(service.description), `${route}: scoped meta description`);
-    assert.ok(title.includes(escapeHtml(service.name)), `${route}: service-specific title`);
+    assert.equal(description, escapeHtml(serviceSeo[service.id].description), `${route}: scoped meta description`);
+    assert.ok(title.includes(escapeHtml(serviceSeo[service.id].title)), `${route}: service-specific title`);
     const heading=html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)?.[1].replace(/<[^>]*>/g,'');
     assert.ok(heading?.includes(escapeHtml(service.name)) && heading.includes('in Winnipeg.'), `${route}: scoped service and location headline`);
     assert.ok(html.includes(escapeHtml(service.intro)), `${route}: service-specific scope is server-rendered`);

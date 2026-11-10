@@ -4,6 +4,8 @@ Short, call-first towing and roadside website built with Next.js 16, React, Type
 
 Website: https://easytowing.ca/
 
+Latest review: [November 10 SEO audit and next actions](docs/SEO_ACTION_PLAN_2026-11-10.md). It covers live indexing prerequisites, search previews, site-name data, responsive-image delivery and the remaining Search Console checks. Google tracking and consent prompts remain disabled.
+
 ## Run and check
 
 Node.js 22+ is required. Use `npm.cmd` in Windows PowerShell.

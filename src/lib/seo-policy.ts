@@ -33,7 +33,8 @@ export function createPageMetadata(title: string, description: string, path: str
   } : undefined;
   const socialTitle = `${title} | ${context.brand}`;
   return {
-    title,
+    // A root layout's title template does not apply to its own homepage segment.
+    title: path === '/' ? { absolute: socialTitle } : title,
     description,
     alternates: url ? { canonical: url } : undefined,
     robots: { index: indexable, follow: indexable },
