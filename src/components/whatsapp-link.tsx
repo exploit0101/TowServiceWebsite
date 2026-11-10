@@ -4,9 +4,9 @@ import { whatsappLink } from '@/lib/contact';
 export function WhatsAppLink({ phone }: { phone: string }) {
   const href = whatsappLink(phone);
   if (!href) return null;
-  return <a className="footer-whatsapp" href={href} target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp. Message us directly. Opens in a new tab.">
+  return <a className="footer-whatsapp" href={href} target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp Message us directly (opens in a new tab)">
     <WhatsAppIcon />
-    <span>Chat on WhatsApp<small>Message us directly</small></span><ArrowUpRight size={17} aria-hidden="true" />
+    <span>Chat on WhatsApp{' '}<small>Message us directly</small></span><ArrowUpRight size={17} aria-hidden="true" />
   </a>;
 }
 

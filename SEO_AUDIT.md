@@ -12,6 +12,8 @@ Public Lighthouse 12.8.2 isolated homepage baseline: performance **98**, accessi
 
 The highest-priority remaining step is Search Console ownership/index inspection and sitemap submission, followed by genuine local references/customer evidence and query-led improvements. A verification token can be configured without analytics scripts. Detailed evidence, limitations, official references and an ordered owner action plan are in [the November 10 SEO plan](docs/SEO_ACTION_PLAN_2026-11-10.md).
 
+Post-publication public sample: performance **97**, accessibility/best-practices/SEO **100**, LCP **2.5 s**, TBT **20 ms**, CLS **0**. Measured page transfer fell from **735,619 to 563,140 bytes (23.4%)**. The deterministic gallery-source reduction remains 53.8%; the one-point lab performance change is within the observed timing variation and is not evidence of a ranking change. Live checks confirm the new metadata/schema and unchanged approved sitemap. The final contact-label correction also passes the underlying axe rule locally.
+
 ## Google tracking deferred — November 3, 2026
 
 At the owner's request, Google Analytics/Ads measurement and the consent prompt are disabled. The GA4 deployment variable is removed and the build configuration blocks Google destinations even if a stale environment ID remains. Privacy metadata and visible copy reflect the disabled state. Existing service/homepage content, light cards, canonical URLs, robots rules, structured data and approved sitemap routes are retained. Analytics availability is separate from indexability; no search-ranking or field performance claim is made.

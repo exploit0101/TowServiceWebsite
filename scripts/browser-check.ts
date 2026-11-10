@@ -71,7 +71,12 @@ async function checkMobileImageDelivery(browser: Awaited<ReturnType<typeof chrom
       assert.ok(selected<=480,`mobile thumbnail should use its compact variant: ${delivery.url}`);
     }
     await expect(page.locator('.hero-rating')).toHaveAccessibleName(/^4\.9\/5/);
-    await expect(page.locator('.footer-whatsapp')).toHaveAccessibleName(/^Chat on WhatsApp\. Message us directly\./);
+    await expect(page.locator('.footer-whatsapp')).toHaveAccessibleName(/^Chat on WhatsApp Message us directly/);
+    for(const link of [page.locator('.hero-rating'),page.locator('.footer-whatsapp')]) {
+      const visible=(await link.innerText()).trim().replace(/\s+/g,' ');
+      const name=await link.getAttribute('aria-label') || visible;
+      assert.ok(name.includes(visible),'contact link accessible name contains its complete visible label');
+    }
     console.log('PASS mobile gallery delivery: all six thumbnails use suitable variants at 2× density; visible contact labels match accessible names.');
   } finally { await context.close(); }
 }
